@@ -38,11 +38,12 @@ export default function BarranqueroEasterEgg() {
         <img src="/assets/illustrations/barranquero.png" alt="" width="46" height="46" loading="lazy" />
       </button>
       <div className="bird-panel" ref={panelRef} id="barranquero-panel" role="dialog" aria-labelledby="barranquero-title" hidden={!open}>
-        <SectionTag>EASTER EGG DESBLOQUEADO</SectionTag>
-        <h3 id="barranquero-title">¡Encontraste al barranquero!</h3>
-        <p>Hasta aquí llegó tu curiosidad. Sigue explorando, aprendiendo y construyendo con nosotros. 💜</p>
-        <p className="bird-achievement">Achievement unlocked: Curious Builder</p>
-        <button className="cta cta--secondary" ref={closeRef} type="button" onClick={closeAndRestoreFocus}>Cerrar</button>
+        <SectionTag>MISIÓN SECUNDARIA COMPLETADA</SectionTag>
+        <h3 id="barranquero-title">El guardián de la nube.</h3>
+        <p>Dicen que un barranquero protege en secreto a los builders de la UTP.</p>
+        <p>No tiene certificaciones de AWS, pero lleva toda su vida entre las nubes.</p>
+        <p className="bird-achievement">Achievement unlocked: Secret Builder</p>
+        <button className="cta cta--secondary" ref={closeRef} type="button" onClick={closeAndRestoreFocus}>Guardar el secreto</button>
       </div>
     </div>
   )
