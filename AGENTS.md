@@ -1,53 +1,22 @@
-# Directrices para Agentes de IA — AWS Student Builder Group UTP
+# Directrices para agentes — AWS Student Builder Group UTP
 
-Este documento es la fuente de verdad operativa para cualquier agente de IA (Antigravity, OpenCode, Claude, Gemini, Cursor, etc.) que trabaje en este repositorio.
+## Proyecto y alcance
 
----
+Esta landing comunitaria es una SPA estática sin router, backend ni CMS. React 19, TypeScript estricto, Vite 8, Tailwind CSS 4, Framer Motion y Lucide forman el stack. Oxlint revisa el código. Amplify aloja el artefacto `dist/` desde `main`. Consulta [README](README.md) para requisitos y comandos.
 
-## 1. Contexto Técnico del Proyecto
+- Preserva la V2 aprobada. Limita ajustes visuales a problemas de accesibilidad, funcionalidad o adaptación reproducibles.
+- Usa el contenido confirmado en `src/data/content.ts` y los textos propios de cada sección. No inventes datos, eventos, destinos ni vínculos institucionales.
+- Conserva fotos reales, logos, ilustraciones y variantes oficiales. Verifica referencias directas, dinámicas y de metadatos antes de proponer cambios de assets.
+- Mantén IBM Plex local y conserva los avisos OFL. El filtro de Vite publica únicamente las fuentes y licencias autorizadas. No reincorpores fuentes propietarias pendientes de autorización.
+- Conserva el tipado estricto y las reglas de lint. Usa el stack existente antes de proponer dependencias o abstracciones nuevas.
+- Protege secretos y datos privados. Guarda capturas, logs, resultados y respaldos sensibles fuera del árbol versionado.
 
-- **Tipo**: Landing page estática institucional y comunitaria.
-- **Stack principal**: React 19, TypeScript (~6.0, modo estricto), Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`), Framer Motion 14, Lucide React, Oxlint.
-- **Despliegue**: AWS Amplify Hosting continuo desde la rama `main`.
-- **Arquitectura**: SPA estática sin enrutador de cliente, sin backend, sin base de datos ni CMS. Todo el contenido editorial está centralizado en `src/data/content.ts`.
+## Validación
 
----
+Ejecuta `npm run lint`, `npm run typecheck` y `npm run build`. Para cambios de interfaz o interacción, prueba `dist/` con `npm run preview`. Comprueba teclado, foco visible, contraste, reflow, movimiento reducido, enlaces y recursos locales. Documenta motores, anchos y comprobaciones pendientes. [Flujo de trabajo](docs/WORKFLOW.md)
 
-## 2. Reglas Inmutables
+## Git y publicación
 
-1. **Cero invenciones de datos**: No inventes eventos, fechas, perfiles, enlaces, miembros, estadísticas ni testimonios. Toda la información debe provenir de `src/data/content.ts` o confirmación del usuario.
-2. **Preservación de activos reales**: No reemplaces fotografías reales del campus o de los miembros del equipo por imágenes genéricas de stock o generadas por IA. No elimines activos de `public/assets/` sin verificar su propósito en el kit de marca.
-3. **Calidad y tipado estricto**: Mantén `"strict": true` en TypeScript. No utilices tipos `any` inseguros ni ignores errores de tipado con `@ts-ignore`.
-4. **Accesibilidad web (WCAG 2.2 AA)**:
-   - Todo elemento interactivo debe ser operable por teclado.
-   - Todo enlace o botón debe tener un nombre accesible claro (`aria-label` descriptivo si es solo icono).
-   - Ratios mínimos de contraste: 4.5:1 para texto normal, 3:1 para texto grande e indicadores de foco (`:focus-visible`).
-   - Respeta siempre la preferencia del usuario por movimiento reducido (`prefers-reduced-motion`).
-5. **No introducir dependencias sin justificación**: No agregues librerías adicionales ni frameworks de estado global si puede resolverse con el stack existente.
-6. **No romper la arquitectura estática**: La aplicación se sirve como bundle estático desde `dist/`. No asumas la existencia de funciones serverless o APIs internas a menos que el usuario lo solicite explícitamente.
+Trabaja en `dev` y revisa estado, índice y archivos nuevos antes de editar. Preserva el trabajo existente. La integración a `main`, las operaciones remotas, las reescrituras de historial y los despliegues requieren autorización explícita.
 
----
-
-## 3. Comandos de Validación Local
-
-Antes de dar por completada cualquier tarea o proponer un pull request/commit, ejecuta siempre:
-
-```bash
-# Linter rápido
-npm run lint
-
-# Verificación de tipos estricta
-npm run typecheck
-
-# Compilación de producción
-npm run build
-```
-
----
-
-## 4. Estructura de Documentación de Referencia
-
-Para más detalles, consulta la documentación modular en `docs/`:
-- [`docs/PROJECT.md`](docs/PROJECT.md): Misión comunitaria, alcance del proyecto y canales oficiales confirmados.
-- [`docs/DESIGN.md`](docs/DESIGN.md): Sistema de diseño, tokens Tailwind CSS v4, directrices de accesibilidad y pautas para el futuro rediseño visual.
-- [`docs/WORKFLOW.md`](docs/WORKFLOW.md): Flujo de trabajo, convenciones de commits semánticos y protocolo de verificación.
+[Contenido y mantenimiento](docs/PROJECT.md) · [Identidad y assets](docs/DESIGN.md)

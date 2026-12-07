@@ -76,7 +76,13 @@ export default function Navbar() {
   ))
 
   return (
-    <header className="site-header" ref={headerRef}>
+    <header
+      className="site-header"
+      ref={headerRef}
+      onBlur={(event) => {
+        if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+    >
       <div className="container navbar">
         <a href="#inicio" className="site-brand" onClick={() => setOpen(false)}>
           <img src="/assets/branding/sbg/sbg-chip-purple.svg" width="34" height="34" alt="" />

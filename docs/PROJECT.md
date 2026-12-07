@@ -39,7 +39,12 @@ Los canales propios del grupo son los siguientes. El sitio también enlaza a rec
 - [AWS Skill Builder](https://skillbuilder.aws/)
 - [Student Rewards](https://builder.aws.com/student-rewards)
 
-## 5. Fuentes de verdad en el código
+## 5. Mantener el contenido
 
-- **Contenido textual**: `src/data/content.ts` (rutas de aprendizaje, faqs, integrantes del equipo, canales de comunicación).
-- **Logos y fotografías**: `public/assets/branding/` y `public/assets/photos/team/`.
+- **Equipo.** Edita `TEAM_MEMBERS` en `src/data/content.ts`. Conserva el orden confirmado y los identificadores estables. Guarda fotos autorizadas en `public/assets/photos/team/` y actualiza juntos `photoSrc` y `photoAlt`. Comprueba el recorte 4:5 en móvil y escritorio.
+- **Canales y eventos.** Edita `SOCIAL_LINKS` para actualizar los destinos reutilizados en navegación, hero, pasos de incorporación, canales, cierre y pie. Los eventos se consultan en Meetup. Verifica los enlaces sin enviar mensajes ni formularios.
+- **FAQ.** Edita `FAQ_ITEMS`, conserva sus IDs únicos y prueba el acordeón y cualquier enlace adicional por teclado.
+- **Textos de sección.** Consulta el componente correspondiente en `src/components/` para títulos y copy de presentación. Conserva el nombre oficial, los fragmentos de navegación y el aviso de comunidad estudiantil independiente.
+- **Recursos gráficos.** Conserva los originales y sigue la [guía de diseño y assets](DESIGN.md). Verifica referencias directas, de datos, generadas por componentes y de metadatos.
+
+Valida el cambio con el [flujo del proyecto](WORKFLOW.md) antes de solicitar su integración.

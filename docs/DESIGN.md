@@ -49,4 +49,8 @@ El menú y la FAQ usan botones nativos, estado anunciado y foco visible. La nave
 
 Los logos AWS y SBG viven en `public/assets/branding/aws/` y `public/assets/branding/sbg/`. Los iconos pixelados están bajo `icons/pixel/`; las marcas sociales bajo `icons/social/`. El barranquero está en `illustrations/` y las fotos de integrantes en `photos/team/`.
 
+Las variantes gráficas oficiales se conservan intencionalmente. La licencia MIT cubre el código propio. IBM Plex conserva sus avisos SIL OFL 1.1. Para logos AWS, identidad SBG, fotografías e ilustraciones, valida la procedencia y las condiciones específicas antes de redistribuir o modificar los recursos.
+
+Incorpora cada recurso en la categoría existente, usa nombres descriptivos, registra procedencia y licencia y verifica su referencia de aplicación o metadatos. Reserva dimensiones y comprueba el recurso en `dist/`. Un archivo en `public/` puede terminar en el artefacto aunque ningún navegador lo solicite.
+
 Los derivados versionados del chip táctil, del sello hexagonal y de Open Graph se guardan junto a las marcas SBG. Si un derivado cambia, se publica bajo otro nombre para conservar la compatibilidad con la caché declarada en `amplify.yml`.
