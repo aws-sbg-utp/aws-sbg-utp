@@ -226,7 +226,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'andres-felipe-soto',
     name: 'Andres Felipe Soto Valencia',
     role: 'General Coordinator',
-    photoSrc: '/assets/photos/team/andres.webp',
+    photoSrc: '/assets/photos/team/felipe.webp',
     photoAlt: 'Fotografía de Andres Felipe Soto Valencia',
   },
   {
