@@ -43,7 +43,7 @@ export const WHAT_WE_DO_BLOCKS: WhatWeDoBlock[] = [
     title: 'Conceptos y bases desde cero',
     description:
       'Explicamos los fundamentos de la nube de forma clara: cómo funciona la infraestructura, servidores, almacenamiento, redes y seguridad en AWS.',
-    iconSrc: '/assets/icons/ladder-icons/ladder-icon-blue.svg',
+    iconSrc: '/assets/icons/pixel/ladder/ladder-blue.svg',
     iconAlt: 'Fundamentos cloud',
     accentColor: '#44b4ff',
     badgeBg: 'text-brand-blue bg-brand-blue/10 border-brand-blue/20',
@@ -61,7 +61,7 @@ export const WHAT_WE_DO_BLOCKS: WhatWeDoBlock[] = [
     title: 'Talleres y demos en vivo',
     description:
       'Hacemos ejercicios prácticos guiados directamente en la consola de AWS para aprender a configurar, conectar y desplegar servicios paso a paso.',
-    iconSrc: '/assets/icons/bolt-icons/bolt-icon-blue.svg',
+    iconSrc: '/assets/icons/pixel/bolt/bolt-blue.svg',
     iconAlt: 'Práctica guiada',
     accentColor: '#ff9900',
     badgeBg: 'text-brand-orange bg-brand-orange/10 border-brand-orange/20',
@@ -79,7 +79,7 @@ export const WHAT_WE_DO_BLOCKS: WhatWeDoBlock[] = [
     title: 'Comunidad y estudio',
     description:
       'Un espacio para resolver dudas sin complicaciones, compartir material de estudio, prepararnos para certificaciones oficiales y conocer compañeros de otras carreras.',
-    iconSrc: '/assets/icons/team-icons/team-icon-blue.svg',
+    iconSrc: '/assets/icons/pixel/team/team-blue.svg',
     iconAlt: 'Comunidad y crecimiento',
     accentColor: '#03e582',
     badgeBg: 'text-brand-green bg-brand-green/10 border-brand-green/20',
@@ -109,7 +109,7 @@ export const HOW_TO_JOIN_STEPS: PathStep[] = [
     label: 'Entra al grupo de WhatsApp',
     description:
       'Es nuestro canal principal del día a día. Ahí avisamos de los próximos talleres, compartimos recursos y resolvemos dudas rápidas.',
-    iconSrc: '/assets/icons/team-icons/team-icon-white.svg',
+    iconSrc: '/assets/icons/pixel/team/team-white.svg',
     iconAlt: 'WhatsApp comunidad',
     actionLabel: 'Ir al grupo de WhatsApp →',
     actionHref: SOCIAL_LINKS.whatsapp,
@@ -119,7 +119,7 @@ export const HOW_TO_JOIN_STEPS: PathStep[] = [
     label: 'Únete a la página de Meetup',
     description:
       'Allí publicamos el calendario oficial de cada charla o taller (virtual o presencial) para que confirmes tu asistencia y recibas recordatorios.',
-    iconSrc: '/assets/icons/speaker-icons/speaker-icon-white.svg',
+    iconSrc: '/assets/icons/pixel/speaker/speaker-white.svg',
     iconAlt: 'Meetup oficial',
     actionLabel: 'Ver grupo en Meetup →',
     actionHref: SOCIAL_LINKS.meetup,
@@ -129,7 +129,7 @@ export const HOW_TO_JOIN_STEPS: PathStep[] = [
     label: 'Conéctate a tu primera sesión',
     description:
       'Conéctate a las sesiones virtuales o acompáñanos cuando hagamos actividades presenciales en el campus de la UTP.',
-    iconSrc: '/assets/icons/trophy-icons/trophy-icon-white.svg',
+    iconSrc: '/assets/icons/pixel/trophy/trophy-white.svg',
     iconAlt: 'Primera sesión',
     actionLabel: 'Abierto a estudiantes UTP',
   },

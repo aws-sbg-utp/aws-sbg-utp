@@ -41,7 +41,7 @@ export default function Footer() {
           <div>
             <div className="mb-5">
               <img
-                src="/assets/branding/sbg-logo-simple.png"
+                src="/assets/branding/sbg/sbg-logo-with-background.png"
                 alt="AWS Student Builder Group"
                 className="h-10 w-10"
                 width="40"
@@ -67,7 +67,7 @@ export default function Footer() {
             {/* AWS logo — secondary branding context */}
             <div className="mt-6">
               <img
-                src="/assets/branding/aws-logo-white.svg"
+                src="/assets/branding/aws/aws-logo-white.svg"
                 alt="Amazon Web Services"
                 className="h-4 w-auto opacity-30"
                 width="27"

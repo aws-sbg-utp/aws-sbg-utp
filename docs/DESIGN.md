@@ -11,9 +11,9 @@ Este documento detalla la identidad visual oficial, los tokens de Tailwind CSS v
 - **Naranja de acento AWS**: `#ff9900` (AWS Orange).
 - **Fondo oscuro de referencia**: `#161d26` (Navy Dark principal).
 - **Logos oficiales**:
-  - Logo/Icono SBG: `sbg-icon-blue.svg` y `sbg-logo-simple.png`.
-  - Isotipo oficial AWS: `aws-logo-normal.svg` y `aws-logo-white.svg`.
-  - Sello conjunto UTP + SBG: `sbg-logo-utp.jpeg`.
+  - Logo/Icono SBG: `branding/sbg/sbg-chip-purple.svg` y `branding/sbg/sbg-logo-with-background.png`.
+  - Isotipo oficial AWS: `branding/aws/aws-logo-normal.svg` y `branding/aws/aws-logo-white.svg`.
+  - Sello conjunto UTP + SBG: `branding/sbg/sbg-hexagonal-logo-utp.png`.
 
 ### Modificables en el Futuro Rediseño Visual
 - **Composición y jerarquía**: La distribución de secciones, el orden de lectura y la transición entre fondos oscuros y claros (actualmente existe una alternancia abrupta tipo cebra que puede suavizarse).

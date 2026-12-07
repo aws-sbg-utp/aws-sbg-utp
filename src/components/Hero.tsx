@@ -106,7 +106,7 @@ export default function Hero() {
               <div className="flex items-center justify-between pb-5 border-b border-white/8 mb-6">
                 <div className="flex items-center gap-3.5">
                   <img
-                    src="/assets/branding/sbg-logo-utp.webp"
+                    src="/assets/branding/sbg/sbg-hexagonal-logo-utp.png"
                     alt="Sello oficial AWS SBG UTP"
                     className="w-12 h-12 rounded-lg object-cover border border-white/10 shadow-sm flex-shrink-0"
                     width="48"
@@ -125,7 +125,7 @@ export default function Hero() {
 
                 <div className="flex items-center gap-2">
                   <img
-                    src="/assets/branding/aws-logo-white.svg"
+                    src="/assets/branding/aws/aws-logo-white.svg"
                     alt="Amazon Web Services"
                     className="h-4 w-auto opacity-70"
                     width="27"

@@ -21,7 +21,7 @@ export default function About() {
             {/* Official UTP institutional seal card */}
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-navy/10 inline-flex items-center gap-4 max-w-md shadow-sm">
               <img
-                src="/assets/branding/sbg-logo-utp.webp"
+                src="/assets/branding/sbg/sbg-hexagonal-logo-utp.png"
                 alt="Logo AWS Student Builder Group UTP"
                 className="w-14 h-14 rounded-xl object-cover border border-navy/8 flex-shrink-0"
                 width="56"
@@ -52,7 +52,7 @@ export default function About() {
             {/* AWS endorsement note */}
             <div className="flex items-start gap-3.5 text-muted-light text-sm leading-relaxed border-t border-navy/10 pt-5">
               <img
-                src="/assets/branding/aws-logo-normal.svg"
+                src="/assets/branding/aws/aws-logo-normal.svg"
                 alt="Amazon Web Services"
                 className="h-5 w-auto mt-0.5 flex-shrink-0"
                 width="34"

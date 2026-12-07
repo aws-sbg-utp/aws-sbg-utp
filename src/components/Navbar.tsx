@@ -62,7 +62,7 @@ export default function Navbar() {
             className="flex items-center justify-between h-16"
             aria-label="Navegación principal"
           >
-            {/* Logo — sbg-logo-simple.png as main brand mark */}
+            {/* Logo — SBG chip as main brand mark */}
             <a
               href="#"
               className="flex items-center gap-2.5 flex-shrink-0 min-w-0"
@@ -74,7 +74,7 @@ export default function Navbar() {
               }}
             >
               <img
-                src="/assets/branding/sbg-icon-blue.svg"
+                src="/assets/branding/sbg/sbg-chip-purple.svg"
                 alt="AWS Student Builder Group"
                 className="h-8 w-8"
                 width="32"
