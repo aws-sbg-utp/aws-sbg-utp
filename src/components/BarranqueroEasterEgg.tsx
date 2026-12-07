@@ -1,0 +1,49 @@
+import { useEffect, useRef, useState } from 'react'
+import { SectionTag } from './ui/SectionTag'
+
+export default function BarranqueroEasterEgg() {
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  function closeAndRestoreFocus() {
+    setOpen(false)
+    triggerRef.current?.focus()
+  }
+
+  useEffect(() => {
+    if (!open) return
+    closeRef.current?.focus({ preventScroll: true })
+    panelRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') closeAndRestoreFocus()
+    }
+    function handleOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) setOpen(false)
+    }
+    document.addEventListener('keydown', handleEscape)
+    document.addEventListener('pointerdown', handleOutside)
+    return () => {
+      document.removeEventListener('keydown', handleEscape)
+      document.removeEventListener('pointerdown', handleOutside)
+    }
+  }, [open])
+
+  return (
+    <div className="barranquero" ref={rootRef}>
+      <button ref={triggerRef} className="bird-trigger" type="button" aria-label="Explorar el barranquero"
+        aria-haspopup="dialog" aria-expanded={open} aria-controls="barranquero-panel" onClick={() => setOpen(!open)}>
+        <img src="/assets/illustrations/barranquero.png" alt="" width="46" height="46" loading="lazy" />
+      </button>
+      <div className="bird-panel" ref={panelRef} id="barranquero-panel" role="dialog" aria-labelledby="barranquero-title" hidden={!open}>
+        <SectionTag>EASTER EGG DESBLOQUEADO</SectionTag>
+        <h3 id="barranquero-title">¡Encontraste al barranquero!</h3>
+        <p>Hasta aquí llegó tu curiosidad. Sigue explorando, aprendiendo y construyendo con nosotros. 💜</p>
+        <p className="bird-achievement">Achievement unlocked: Curious Builder</p>
+        <button className="cta cta--secondary" ref={closeRef} type="button" onClick={closeAndRestoreFocus}>Cerrar</button>
+      </div>
+    </div>
+  )
+}

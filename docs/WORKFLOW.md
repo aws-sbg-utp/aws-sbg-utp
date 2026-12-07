@@ -1,51 +1,38 @@
-# Flujo de Trabajo y Estándares de Ingeniería: AWS SBG — UTP
+# Flujo de trabajo y publicación
 
-Este documento define las directrices de desarrollo, ramas, commits y pruebas para mantener la salud técnica del repositorio.
+## Ramas y revisión
 
----
+- `dev` es la rama de trabajo y revisión. Comprueba la rama, el estado local y los cambios preparados antes de editar.
+- `main` es la rama de producción documentada para Amplify. Integra únicamente después de revisar el diff, comprobar los criterios de publicación y obtener autorización.
+- Haz cambios pequeños y verificables. Usa commits descriptivos como `fix(a11y): mantener visible el foco del menú` o `docs: actualizar guía de mantenimiento`. La publicación y la reescritura de historial necesitan autorizaciones separadas.
 
-## 1. Estrategia de Ramas
+## Validación local y CI
 
-El repositorio utiliza un modelo de dos ramas principales:
+Con Node 22 LTS, parte del lockfile y ejecuta:
 
-- **`main`**: Rama estable de producción conectada al despliegue continuo en AWS Amplify Hosting. Solo recibe cambios mediante fusiones (`merge`) verificadas desde `dev`.
-- **`dev`**: Rama activa de desarrollo donde se realizan las implementaciones, pruebas y ajustes. Todo nuevo trabajo se inicia y confirma aquí.
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+npm run preview
+```
 
----
+GitHub Actions selecciona la línea **22** en push y pull request con destino a `main`. La versión exacta de una ejecución se obtiene del log de `actions/setup-node`. Para reproducir un resultado, registra la versión concreta de Node, npm y navegador. Consulta el [README](../README.md) para el requisito mínimo.
 
-## 2. Ciclo de Vida de una Tarea
+Sobre el preview de `dist/`, comprueba navegación y enlaces, menú móvil, FAQ, barranquero, fuentes, imágenes y consola. Revisa desde 320 px hasta escritorio, con teclado, zoom, reflow y movimiento reducido. Compara capturas equivalentes si hay cambios visuales. Los resultados y capturas de auditoría se guardan fuera del repositorio.
 
-1. **Investigación previa**: Leer el código activo antes de hacer supuestos. Verificar tipos, rutas de archivos y dependencias reales.
-2. **Planificación atómica**: Dividir la tarea en pasos pequeños, reversibles e independientes.
-3. **Implementación**: Modificar únicamente los archivos necesarios para resolver el objetivo.
-4. **Validación automática**:
-   ```bash
-   npm run lint
-   npm run typecheck
-   npm run build
-   ```
-5. **Verificación visual y funcional**: Probar en navegador (desktop y mobile), navegación por teclado y lector de pantalla si aplica.
-6. **Commit semántico**: Registrar cambios pequeños y claros.
+## AWS Amplify
 
----
+El buildspec versionado usa `npm ci`, `npm run build` y `dist/`. El frontend estándar no necesita variables de entorno. Antes de publicar, revisa en Amplify:
 
-## 3. Convenciones de Commits (Conventional Commits)
+1. Repositorio y rama conectada, versión exacta de Node, imagen de build, directorio de aplicación y cualquier sustitución del buildspec.
+2. Comandos, salida, estado del dominio y reglas de rutas o redirección administradas en la consola.
+3. Cabeceras declaradas y efectivas. El buildspec incluye `nosniff`, `DENY`, Referrer-Policy y Permissions-Policy, además de caché immutable para assets. Evalúa cualquier CSP por separado con pruebas de carga.
+4. Correspondencia del artefacto publicado con la versión aprobada. Revisa HTML, fuentes IBM locales, imagen social, URLs y cabeceras desde el dominio oficial.
 
-Cada mensaje de commit debe seguir la convención:
-`<tipo>(<ámbito opcional>): <descripción clara en minúsculas y modo imperativo>`
+El build local y la configuración versionada permiten preparar la revisión. La consola y una prueba HTTP del despliegue autorizado confirman el comportamiento efectivo.
 
-- `fix`: Corrección de un defecto o bug observable (e.g. `fix(a11y): correct community links semantics`).
-- `refactor`: Cambio interno de código sin alterar comportamiento externo (e.g. `refactor(styles): consolidate tailwind theme tokens`).
-- `perf`: Mejora comprobable de rendimiento o tamaño de bundle (e.g. `perf(assets): optimize team photos to webp`).
-- `docs`: Modificación o adición de documentación (e.g. `docs: add agent-first documentation suite`).
-- `chore`: Mantenimiento de herramientas, scripts o configuración de CI (e.g. `chore(ci): add github actions workflow`).
+## Historial de recursos retirados
 
----
-
-## 4. Criterios de Calidad para Pull Requests y Fusiones
-
-- [ ] Cero advertencias y errores en `oxlint`.
-- [ ] Cero errores en `tsc -b` bajo modo estricto.
-- [ ] Compilación exitosa en Vite (`npm run build`).
-- [ ] Sin archivos temporales, logs ni dependencias huérfanas en el árbol de trabajo.
-- [ ] Sin regresiones visuales ni de accesibilidad.
+Los archivos tipográficos propietarios retirados siguen siendo accesibles en commits históricos. Su permiso de redistribución está pendiente. Cualquier saneamiento requiere respaldo privado verificado, ensayo en clon independiente, comparación de árboles y una decisión coordinada con quienes mantienen clones o ramas. Evita volver a compartir referencias antiguas durante una migración.

@@ -1,70 +1,24 @@
-import AnimatedSection from './AnimatedSection'
 import { ArrowUpRight } from 'lucide-react'
 import { SOCIAL_LINKS } from '../data/content'
-import { SectionTag } from './ui/SectionTag'
+import AnimatedSection from './AnimatedSection'
 import { CtaButton } from './ui/CtaButton'
+import { GeometricGrid } from './ui/GeometricGrid'
+import { SectionTag } from './ui/SectionTag'
 
 export default function FinalCTA() {
   return (
-    <AnimatedSection
-      id="unete"
-      className="section-padding bg-navy-darker relative overflow-hidden"
-    >
-      {/* Background dot grid */}
-      <div
-        className="absolute inset-0 grid-dot-pattern pointer-events-none"
-        aria-hidden="true"
-      />
-      {/* Top accent — clear visual boundary from Community (white) */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-blue/40 to-transparent pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Subtle centered glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] rounded-full bg-brand-blue/6 blur-[90px] pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="container-base relative z-10">
-        <div className="max-w-2xl mx-auto text-center">
-          {/* Editorial Tag */}
-          <div className="inline-flex justify-center mb-6">
-            <SectionTag label="EMPIEZA CON NOSOTROS" />
+    <AnimatedSection id="unete" className="section section--purple closing-section">
+      <div className="container editorial-grid closing-layout">
+        <div className="closing-copy">
+          <SectionTag>AWS SBG UTP</SectionTag>
+          <h2 id="unete-heading" tabIndex={-1}>Construyamos juntos.</h2>
+          <p className="intro">Siempre hay algo nuevo por aprender y alguien con quien compartirlo. Nos vemos en nuestro próximo encuentro.</p>
+          <div className="actions">
+            <CtaButton href={SOCIAL_LINKS.meetup} variant="dark" icon={<ArrowUpRight size={17} />}>Ver próximos eventos</CtaButton>
+            <CtaButton href={SOCIAL_LINKS.whatsapp} variant="secondary" icon={<ArrowUpRight size={17} />}>Unirme a WhatsApp</CtaButton>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.12] tracking-tight text-balance mb-5">
-            Te esperamos en el próximo evento
-          </h2>
-
-          <p className="text-muted-dark text-base sm:text-lg mb-10 max-w-lg mx-auto leading-relaxed text-pretty">
-            Entra al grupo de WhatsApp para estar al día con los anuncios o revisa en Meetup la
-            fecha de nuestro próximo taller para sumarte.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3.5 justify-center mb-8">
-            <CtaButton
-              href={SOCIAL_LINKS.meetup}
-              variant="primary"
-              icon={ArrowUpRight}
-              id="final-cta-meetup"
-            >
-              Ver eventos en Meetup
-            </CtaButton>
-            <CtaButton
-              href={SOCIAL_LINKS.whatsapp}
-              variant="outline-white"
-              id="final-cta-whatsapp"
-            >
-              Entrar al grupo de WhatsApp
-            </CtaButton>
-          </div>
-
-          <p className="text-xs text-text-subtle-dark tracking-wide">
-            Universidad Tecnológica de Pereira • Pereira, Colombia
-          </p>
         </div>
+        <div className="closing-art"><GeometricGrid variant="closing" /></div>
       </div>
     </AnimatedSection>
   )

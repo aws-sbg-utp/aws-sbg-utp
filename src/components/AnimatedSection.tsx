@@ -1,39 +1,21 @@
-import { useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { EASE_SMOOTH } from '../lib/motion'
 
-interface AnimatedSectionProps {
-  children: React.ReactNode
-  className?: string
-  delay?: number
-  id?: string
-  as?: 'section' | 'div' | 'article'
-}
-
-export default function AnimatedSection({
-  children,
-  className = '',
-  delay = 0,
-  id,
-  as: Tag = 'section',
-}: AnimatedSectionProps) {
-  const ref = useRef<HTMLElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px 0px' })
-  const prefersReducedMotion = useReducedMotion()
+export default function AnimatedSection({ id, className, children }: { id: string; className: string; children: ReactNode }) {
+  const reducedMotion = useReducedMotion()
 
   return (
-    <Tag
-      ref={ref as React.RefObject<HTMLElement & HTMLDivElement & HTMLElement>}
+    <motion.section
       id={id}
+      aria-labelledby={`${id}-heading`}
       className={className}
+      initial={false}
+      whileInView={reducedMotion ? undefined : { '--entry-offset': ['8px', '0px'] }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.38, ease: EASE_SMOOTH }}
     >
-      <motion.div
-        initial={prefersReducedMotion ? {} : { opacity: 0, y: 32 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.65, delay, ease: EASE_SMOOTH }}
-      >
-        {children}
-      </motion.div>
-    </Tag>
+      {children}
+    </motion.section>
   )
 }

@@ -1,127 +1,34 @@
-import { useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { Globe, Link as LinkIcon, Share2 } from 'lucide-react'
-import { SectionTag } from './ui/SectionTag'
+import { ArrowUpRight } from 'lucide-react'
 import { TEAM_MEMBERS } from '../data/content'
-import { EASE_SMOOTH, createStaggerContainer } from '../lib/motion'
+import { SectionTag } from './ui/SectionTag'
 
 export default function Team() {
-  const ref = useRef<HTMLElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px 0px' })
-  const prefersReducedMotion = useReducedMotion()
-
-  const staggerVariants = createStaggerContainer(0.1, 0.1, prefersReducedMotion)
-
-  const cardVariants = {
-    hidden: prefersReducedMotion ? {} : { opacity: 0, y: 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: EASE_SMOOTH },
-    },
-  }
-
-  // Neutral icons for the 3 generic link spaces
-  const SLOT_ICONS = [Globe, LinkIcon, Share2]
-
   return (
-    <section
-      ref={ref}
-      id="equipo"
-      className="section-padding bg-navy"
-      aria-labelledby="equipo-heading"
-    >
-      <div className="container-base">
-        {/* Header */}
-        <motion.div
-          initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-          className="mb-12 lg:mb-16"
-        >
-          <div className="mb-4">
-            <SectionTag label="EQUIPO LÍDER" />
-          </div>
-          <h2
-            id="equipo-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight text-balance mb-4"
-          >
-            Equipo organizador
-          </h2>
-          <p className="text-muted-dark text-base sm:text-lg max-w-2xl leading-relaxed text-pretty">
-            Somos el equipo de estudiantes de la UTP encargado de planear los talleres, preparar
-            las demos y coordinar la comunidad.
-          </p>
-        </motion.div>
-
-        {/* Team Grid: 2x3 on desktop, 2 cols on tablet, 1 col on mobile */}
-        <motion.div
-          variants={staggerVariants}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-          role="list"
-          aria-label="Integrantes del equipo que lidera y gestiona"
-        >
+    <section id="equipo" className="section" aria-labelledby="equipo-heading">
+      <div className="container">
+        <header className="section-heading">
+          <SectionTag>05 / EQUIPO</SectionTag>
+          <h2 id="equipo-heading" tabIndex={-1}>Las personas detrás del SBG UTP.</h2>
+          <p className="intro">Somos estudiantes de la UTP que trabajamos juntos para organizar actividades, compartir conocimiento y hacer crecer nuestra comunidad.</p>
+        </header>
+        <ul className="team-grid" role="list">
           {TEAM_MEMBERS.map((member) => (
-            <motion.article
-              key={member.id}
-              variants={cardVariants}
-              role="listitem"
-              className="rounded-xl bg-navy-card/90 border border-white/10 hover:border-brand-blue/40 transition-all duration-300 p-5 sm:p-6 flex flex-col justify-between group shadow-sm"
-            >
-              <div>
-                {/* Photo container with uniform aspect ratio */}
-                <div className="relative aspect-[4/5] rounded-lg overflow-hidden mb-5 bg-navy border border-white/8">
-                  <img
-                    src={member.photoSrc}
-                    alt={member.photoAlt}
-                    className="w-full h-full object-cover object-top sm:object-center group-hover:scale-[1.02] transition-transform duration-300"
-                    loading="lazy"
-                    width="400"
-                    height="500"
-                  />
-                </div>
-
-                {/* Role badge */}
-                <span className="text-[11px] font-mono font-bold tracking-wider uppercase text-brand-blue block mb-1.5">
-                  {member.role}
-                </span>
-
-                {/* Full name */}
-                <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
-                  {member.name}
-                </h3>
+            <li key={member.id} className="team-profile">
+              <div className="team-photo">
+                <img src={member.photoSrc} alt={member.photoAlt} width="400" height="500" loading="lazy" decoding="async" data-member={member.id} />
               </div>
-
-              {/* Member links if available */}
-              {member.links && member.links.some((l) => l.url.trim().length > 0) && (
-                <div
-                  className="pt-4 border-t border-white/8 flex items-center gap-2.5 mt-5"
-                  aria-label={`Enlaces de ${member.name}`}
-                >
-                  {member.links
-                    .filter((l) => l.url.trim().length > 0)
-                    .map((link, idx) => {
-                      const IconComponent = SLOT_ICONS[idx % SLOT_ICONS.length]
-                      return (
-                        <a
-                          key={idx}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:border-brand-blue/40 hover:text-brand-blue text-white/70 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
-                          aria-label={`${link.label} de ${member.name}`}
-                        >
-                          <IconComponent size={14} aria-hidden="true" />
-                        </a>
-                      )
-                    })}
-                </div>
-              )}
-            </motion.article>
+              <h3>{member.name}</h3>
+              <div>
+                <p className="team-role">{member.role}</p>
+                {member.links?.filter((link) => link.url.trim()).map((link) => (
+                  <a key={link.url} className="member-link" href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} de ${member.name}`}>
+                    {link.label}<ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </li>
           ))}
-        </motion.div>
+        </ul>
       </div>
     </section>
   )

@@ -1,124 +1,41 @@
-# AWS Student Builder Group at UTP
+# AWS Student Builder Group UTP
 
-Landing oficial del **AWS Student Builder Group** de la **Universidad Tecnológica de Pereira (UTP)**.
-
-## Stack
-
-- **React 19 + TypeScript** — interfaz y lógica
-- **Vite** — tooling y bundler de producción
-- **Tailwind CSS v4** — diseño con tokens semánticos
-- **Framer Motion** — animaciones e interactividad (con soporte para `prefers-reduced-motion`)
-- **Lucide React** — iconos de interfaz
-- **Oxlint** — linter de código
+Landing de la comunidad estudiantil independiente AWS Student Builder Group de la Universidad Tecnológica de Pereira. Reúne información sobre actividades, participación, equipo y canales oficiales. [awsutp.cloud](https://awsutp.cloud/)
 
 ## Desarrollo local
 
+La aplicación usa React 19, TypeScript estricto, Vite 8, Tailwind CSS 4, Framer Motion, Lucide y Oxlint. Usa npm y conserva `package-lock.json`.
+
+**Recomendado:** Node.js 22 LTS, en la misma línea que GitHub Actions. Las herramientas del lockfile declaran como mínimo Node 20.19 en la línea 20 o 22.12 en la línea 22 y admiten ramas superiores. Para este proyecto usa **22.12 o posterior en la línea 22**. [Flujo de validación y publicación](docs/WORKFLOW.md)
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-El servidor corre por defecto en `http://localhost:5173`.
+El servidor de desarrollo escucha por defecto en `http://localhost:5173/`.
 
-## Scripts disponibles
-
-```bash
-# Servidor de desarrollo (http://localhost:5173)
-npm run dev
-
-# Verificación de tipos estricta con TypeScript
-npm run typecheck
-
-# Linter rápido con Oxlint
-npm run lint
-
-# Compilación de producción (genera dist/)
-npm run build
-
-# Previsualización local del build
-npm run preview
-```
-
-## Estructura del proyecto
-
-```
-src/
-├── components/
-│   ├── ui/               # Componentes reutilizables del sistema de diseño
-│   │   ├── SectionTag.tsx
-│   │   └── CtaButton.tsx
-│   ├── Navbar.tsx        # Navegación sticky con menú mobile
-│   ├── Hero.tsx          # Sección principal y ficha comunitaria UTP
-│   ├── About.tsx         # Sobre el grupo y sello institucional
-│   ├── WhatWeDo.tsx      # Dinámica de actividades (Fundamentos · Práctica · Comunidad)
-│   ├── LearningPath.tsx  # Primeros pasos (guía para nuevos integrantes)
-│   ├── Community.tsx     # Encuentros en Meetup, WhatsApp y canales oficiales
-│   ├── Team.tsx          # Integrantes del equipo coordinador
-│   ├── FAQ.tsx           # Acordeón de preguntas frecuentes
-│   ├── FinalCTA.tsx      # Llamado a la acción final
-│   ├── Footer.tsx        # Pie de página con enlaces y atribución
-│   └── AnimatedSection.tsx # Wrapper de animaciones con Framer Motion
-├── data/
-│   └── content.ts        # Contenido centralizado (textos, FAQs, equipo, links)
-├── lib/
-│   └── motion.ts         # Tokens y variantes de animación
-├── App.tsx               # Componente raíz
-├── main.tsx              # Entry point
-└── index.css             # Sistema de diseño (Tailwind CSS v4 + tokens)
-
-public/
-├── robots.txt            # Directivas para motores de búsqueda
-└── assets/
-    ├── branding/         # Logos de AWS, SBG y UTP
-    ├── icons/            # Iconos temáticos y vectoriales
-    │   ├── social/       # Logos de plataformas sociales
-    │   ├── bolt-icons/
-    │   ├── key-icons/
-    │   ├── ladder-icons/
-    │   ├── speaker-icons/
-    │   ├── team-icons/
-    │   └── trophy-icons/
-    └── photos/
-        └── team/         # Fotografías de los integrantes del equipo
-```
-
-## Documentación del proyecto
-
-Para profundizar en la arquitectura, sistema de diseño y directrices de desarrollo, consulta la documentación modular:
-
-- [docs/PROJECT.md](docs/PROJECT.md) — Misión comunitaria, alcance del proyecto y canales oficiales.
-- [docs/DESIGN.md](docs/DESIGN.md) — Sistema de diseño, tokens Tailwind CSS v4, accesibilidad (WCAG 2.2 AA) y pautas visuales.
-- [docs/WORKFLOW.md](docs/WORKFLOW.md) — Flujo de trabajo, convenciones de commits semánticos y protocolo de verificación.
-- [AGENTS.md](AGENTS.md) — Directrices operativas y reglas inmutables para agentes de IA.
-
-## Despliegue en AWS Amplify Hosting
-
-El proyecto incluye el archivo `amplify.yml` configurado para despliegue estático continuo (CI/CD):
-
-1. Ir a [AWS Amplify Console](https://console.aws.amazon.com/amplify/)
-2. Seleccionar **Create new app → Host web app**
-3. Conectar el repositorio de GitHub (`aws-sbg-utp/aws-sbg-utp`, rama `main`)
-4. Amplify detectará automáticamente las configuraciones de compilación de `amplify.yml`
-5. Guardar y desplegar
-
-Cualquier `push` a la rama `main` generará un despliegue automático.
-
-## Canales oficiales
-
-| Canal | Enlace |
+| Comando | Propósito |
 |---|---|
-| **Meetup** | [aws-sbg-at-technological-university-of-pereira](https://www.meetup.com/aws-sbg-at-technological-university-of-pereira/) |
-| **WhatsApp** | [Chat de la comunidad](https://chat.whatsapp.com/Gfa9nvt3lcn64qkplNHimA) |
-| **Instagram** | [@aws.sbg.utp](https://www.instagram.com/aws.sbg.utp) |
-| **GitHub** | [aws-sbg-utp](https://github.com/aws-sbg-utp) |
-| **YouTube** | [@aws-sbg-utp](https://www.youtube.com/@aws-sbg-utp) |
-| **LinkedIn** | [AWS Student Builder Group UTP](https://www.linkedin.com/company/146555980/) |
-| **Email** | [aws.utp.sbg@gmail.com](mailto:aws.utp.sbg@gmail.com) |
+| `npm run lint` | Ejecutar Oxlint. |
+| `npm run typecheck` | Verificar TypeScript. |
+| `npm run build` | Verificar tipos y generar `dist/`. |
+| `npm run preview` | Servir el build local, por defecto en `http://localhost:4173/`. |
 
-## Licencia
+## Estructura
 
-Este proyecto se encuentra bajo la licencia **MIT**. Para más detalles, consulta el archivo [LICENSE](LICENSE).
+- `src/App.tsx` compone la landing y coordina la navegación por fragmentos.
+- `src/components/` contiene las secciones y sus interacciones. `ui/` reúne los componentes visuales compartidos.
+- `src/data/content.ts` contiene colecciones y enlaces. Los textos de presentación de cada sección también se editan en su componente.
+- `src/index.css` contiene los tokens y estilos de la V2, con IBM Plex Sans Variable y Mono locales.
+- `public/assets/` conserva imágenes, logos, iconos, fuentes y avisos. `index.html` contiene los metadatos públicos.
 
----
+Para actualizar contenido y canales, usa la [guía de mantenimiento](docs/PROJECT.md). Para tipografía, recursos y composición, consulta la [guía de diseño](docs/DESIGN.md).
 
-© 2026 AWS Student Builder Group at UTP
+## Contribución y publicación
+
+Desarrolla y valida en `dev`. `main` es la rama de producción documentada para AWS Amplify. El archivo `amplify.yml` instala con `npm ci`, ejecuta `npm run build` y define `dist/` como artefacto. Antes de integrar, revisa las pruebas y la configuración efectiva de hosting, y obtén aprobación para la publicación. [Proceso y comprobaciones](docs/WORKFLOW.md)
+
+## Licencias
+
+La licencia MIT del repositorio cubre el código propio. IBM Plex se distribuye bajo SIL OFL 1.1 con sus avisos originales. Las marcas, logos, fotografías, ilustraciones y otros recursos de terceros conservan sus derechos y condiciones de uso. [MIT](LICENSE) · [Procedencia y manejo de recursos](docs/DESIGN.md)
