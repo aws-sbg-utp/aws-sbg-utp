@@ -223,11 +223,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
     photoAlt: 'Fotografía de Nohora Camila Cardozo Cardenas',
   },
   {
-    id: 'miguel-angel-quintero',
-    name: 'Miguel Ángel Quintero Rodríguez',
+    id: 'andres-felipe-soto',
+    name: 'Andres Felipe Soto Valencia',
     role: 'General Coordinator',
-    photoSrc: '/assets/photos/team/miguel.webp',
-    photoAlt: 'Fotografía de Miguel Ángel Quintero Rodríguez',
+    photoSrc: '/assets/photos/team/andres.webp',
+    photoAlt: 'Fotografía de Andres Felipe Soto Valencia',
   },
   {
     id: 'manuela-ruiz',
