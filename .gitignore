@@ -28,3 +28,8 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Proprietary Amazon Ember files must stay outside the repository.
+/public/assets/fonts/**/[Aa]mazon-[Ee]mber*
+/public/assets/fonts/**/[Aa]mazon[Ee]mber*
+/public/assets/typography/[Aa]mazon [Ee]mber*
