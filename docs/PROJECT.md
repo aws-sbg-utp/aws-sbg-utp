@@ -18,7 +18,7 @@ El **AWS Student Builder Group (SBG)** de la **Universidad Tecnológica de Perei
 
 ## 3. Canales Oficiales Confirmados
 
-Los únicos canales y fuentes de datos válidos para este proyecto son:
+Los canales propios del grupo son los siguientes. El sitio también enlaza a recursos oficiales de AWS.
 
 | Canal | Propósito | Enlace Oficial |
 |---|---|---|
@@ -32,7 +32,14 @@ Los únicos canales y fuentes de datos válidos para este proyecto son:
 
 ---
 
-## 4. Fuentes de Verdad en el Código
+## 4. Recursos oficiales de AWS
+
+- [Student Builder Groups](https://builder.aws.com/community/student-builder-groups)
+- [AWS Builder Center](https://builder.aws.com/)
+- [AWS Skill Builder](https://skillbuilder.aws/)
+- [Student Rewards](https://builder.aws.com/student-rewards)
+
+## 5. Fuentes de verdad en el código
 
 - **Contenido textual**: `src/data/content.ts` (rutas de aprendizaje, faqs, integrantes del equipo, canales de comunicación).
 - **Logos y fotografías**: `public/assets/branding/` y `public/assets/photos/team/`.

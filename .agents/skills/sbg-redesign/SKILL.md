@@ -18,7 +18,7 @@ Este documento rige el rediseño editorial y visual de la landing page de la com
 
 ## 2. Restricciones Anti-Slop (Taste Framework Adaptado)
 - **Prohibidas las falsas consolas de comandos**: No construyas ventanas de terminal con botones estilo macOS ni prompts simulados de bash (`$ ./join.sh`) sin funcionalidad real.
-- **Prohibido el lenguaje consola / depuración**: Elimina el uso decorativo de barras dobles (`//`) y prefijos numéricos (`01 // SOBRE NOSOTROS`, `02 // LO QUE HACEMOS`). Usa subtítulos directos y en lenguaje humano.
+- **Prohibido el lenguaje de consola**: Evita prompts simulados, barras dobles decorativas y ASCII art. Conserva las etiquetas editoriales aprobadas con barra simple, como `01 / NOSOTROS`.
 - **Prohibidos los scroll cues decorativos**: No incluyas botones de "scroll" con flechas animadas saltando en el hero.
 - **Prohibidos los falsos indicadores de estado**: No agregues luces verdes de "ACTIVE" o "LIVE" si no representan el estado dinámico real de un servicio.
 - **Prohibidos los gradientes de texto cliché**: Evita gradientes violeta/cian de estilo IA generativa en textos destacados. Usa tipografía de peso contundente y alto contraste.
@@ -33,5 +33,4 @@ Este documento rige el rediseño editorial y visual de la landing page de la com
   - Ratio de contraste mínimo de 4.5:1 para texto normal y 3:1 para textos grandes y bordes activos.
   - Indicadores de foco visibles en todos los elementos interactivos (`:focus-visible`).
   - Respeto riguroso de `prefers-reduced-motion` mediante `useReducedMotion()`.
-- **Transiciones narrativas entre claro y oscuro**:
-  - Evitar el patrón cebra alternado automáticamente. Las superficies responden a la jerarquía de la información (inmersión en Hero y Equipo; claridad pedagógica en Sobre nosotros, Dinámica y FAQ).
+- **Superficies de marca**: Usa Grey 850 y negro en la secuencia de la landing. Reserva la superficie morada integral para Cómo unirte y el CTA final. Consulta `docs/DESIGN.md` para tokens, tipografía y recursos originales.

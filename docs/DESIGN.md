@@ -1,69 +1,47 @@
-# Sistema de Diseño y Guía de Rediseño: AWS SBG — UTP
+# Sistema de diseño de AWS SBG UTP
 
-Este documento detalla la identidad visual oficial, los tokens de Tailwind CSS v4, los requisitos de accesibilidad y las directrices para el futuro rediseño visual de la landing page.
+La identidad usa el chip morado como marca principal y el escudo hexagonal como marca complementaria. Las cuadrículas y los módulos geométricos acompañan a Hero, Nosotros y el cierre. Las fotografías del equipo conservan sus originales y se muestran en cajas 4:5.
 
----
+## Color y superficies
 
-## 1. Identidad de Marca: Elementos Inmutables vs Modificables
+La paleta oficial vive en `src/index.css` con Tailwind CSS v4 y tokens semánticos.
 
-### Inmutables (No alterar)
-- **Azul principal de marca**: `#44b4ff` (AWS Cloud Builder Blue).
-- **Naranja de acento AWS**: `#ff9900` (AWS Orange).
-- **Fondo oscuro de referencia**: `#161d26` (Navy Dark principal).
-- **Logos oficiales**:
-  - Logo/Icono SBG: `branding/sbg/sbg-chip-purple.svg` y `branding/sbg/sbg-logo-with-background.png`.
-  - Isotipo oficial AWS: `branding/aws/aws-logo-normal.svg` y `branding/aws/aws-logo-white.svg`.
-  - Sello conjunto UTP + SBG: `branding/sbg/sbg-hexagonal-logo-utp.png`.
+| Token de marca | Valor | Aplicación |
+|---|---|---|
+| Purple | `#AD5CFF` | Marca, CTA primario, acentos y superficies de Cómo unirte y cierre |
+| Grey 850 | `#161D26` | Fondo principal y texto sobre morado |
+| Black | `#000000` | Nosotros, Canales y FAQ |
+| White | `#FFFFFF` | Texto principal sobre oscuro |
+| Grey | `#656871` | Divisiones estructurales y bordes |
+| Amber | `#FF9900` | Acento asociado a AWS |
+| Blue | `#44B4FF` | Acento informativo disponible en el kit |
+| Magenta | `#FF57EA` | Acento de una celda y de actividad |
+| Mint | `#03E582` | Acento de actividad |
+| Superficie elevada | `#202734` | Estado de módulos y popover |
+| Texto secundario | `#C5C7CD` | Lectura secundaria sobre oscuro |
 
-### Modificables en el Futuro Rediseño Visual
-- **Composición y jerarquía**: La distribución de secciones, el orden de lectura y la transición entre fondos oscuros y claros (actualmente existe una alternancia abrupta tipo cebra que puede suavizarse).
-- **Tipografía y pesos**: Actualmente se utilizan Inter y JetBrains Mono. Se pueden ajustar los contrastes de escala, tracking e interlineado para dotar a la interfaz de mayor dinamismo y personalidad editorial.
-- **Densidad de componentes**: Distribución de tarjetas, bordes, sombras y radios de curvatura (`rounded-xl`, `rounded-2xl`).
-- **Ritmo de animación**: Transiciones y efectos de scroll con Framer Motion, priorizando sutileza y fluidez.
+El foco sobre oscuro usa morado y sobre morado usa Grey 850. El morado sobre Grey 850 da 4,65:1, mientras que sobre la superficie elevada da 4,10:1. En esta última, los textos de los módulos y del popover usan blanco o texto secundario.
 
----
+## Tipografía
 
-## 2. Tokens de Diseño (Tailwind CSS v4)
+El sistema usa pilas locales del sistema para texto y titulares, y una pila monoespaciada para etiquetas, índices y cargos. Amazon Ember, Ember Display y Ember Mono están previstos para esos roles cuando exista autorización de distribución web. Los TTF originales permanecen en `public/assets/fonts/`; su presencia allí no acredita licencia. El build excluye las fuentes de `dist/assets/fonts/` salvo las que se aprueben de forma expresa en `vite.config.ts`. Las fuentes externas de Google ya no se solicitan.
 
-Definidos en `src/index.css` bajo la directiva `@theme`:
+La escala fluida usa 36–72 px para el H1, 30–48 px para los H2, 20–26 px para los H3 y 16–20 px para el cuerpo según el rol. Las etiquetas usan 13 px y se conservan literales, incluidos los índices del brief.
 
-| Token | Variable CSS | Valor | Propósito |
-|---|---|---|---|
-| `brand-blue` | `--color-brand-blue` | `#44b4ff` | Color primario de marca y acentos en modo oscuro |
-| `brand-blue-hover` | `--color-brand-blue-hover` | `#7fcfff` | Hover de botones y enlaces principales |
-| `brand-blue-dark` | `--color-brand-blue-dark` | `#1a6fa0` | Acentos en fondo claro (contraste AA > 5:1) |
-| `brand-orange` | `--color-brand-orange` | `#ff9900` | Detalles y acentos oficiales de AWS |
-| `brand-green` | `--color-brand-green` | `#03e582` | Estado activo y badges positivos |
-| `navy` | `--color-navy` | `#161d26` | Superficie principal de secciones oscuras |
-| `navy-card` | `--color-navy-card` | `#1e2736` | Fondo de tarjetas y bloques interactivos oscuros |
-| `navy-card-light` | `--color-navy-card-light` | `#243044` | Bordes y tarjetas elevadas |
-| `navy-darker` | `--color-navy-darker` | `#0f1520` | Fondo de sección de cierre FinalCTA |
-| `surface-subtle` | `--color-surface-subtle` | `#f8fafc` | Fondo de tarjetas en secciones claras |
-| `muted-dark` | `--color-muted-dark` | `#9aa3b0` | Texto secundario sobre fondo oscuro (contraste 6.2:1) |
-| `muted-light` | `--color-muted-light` | `#526071` | Texto secundario sobre fondo blanco (contraste > 5:1) |
-| `font-sans` | `--font-sans` | `"Inter", ...` | Tipografía principal de lectura |
-| `font-mono` | `--font-mono` | `"JetBrains Mono", ...` | Código, badges técnicos y números de fase |
+## Layout y componentes
 
----
+- Contenedor de hasta 1320 px, rejilla de 4, 8 y 12 columnas a base, 768 px y 1024 px. Navbar fija de 64 px o 76 px.
+- Hero y cierre distribuyen contenido y gráfica en 7/5 columnas. Nosotros invierte la composición a 5/7 y FAQ utiliza 4/8. El contenido precede a la gráfica en pantallas pequeñas.
+- `CtaButton` ofrece las variantes primaria, secundaria, oscura y enlace de texto. Recibe el icono funcional como elemento JSX. `SectionTag` mantiene la convención monoespaciada.
+- `GeometricGrid` usa CSS para las celdas y los originales del kit para las marcas. `PixelIcon` conserva proporciones SVG y `SocialIcon` utiliza los PNG blancos en su tamaño nativo.
+- Las superficies de módulo comparten líneas de 1 px. El radio de los botones es de 8 px. El equipo usa fotografías originales sin superponer elementos sobre el rostro.
 
-## 3. Pautas de Accesibilidad Web (WCAG 2.2 AA)
+## Accesibilidad y movimiento
 
-1. **Ratios de Contraste**:
-   - Todo texto de cuerpo o secundario debe alcanzar como mínimo **4.5:1** contra su fondo de apoyo.
-   - En fondos claros usar `text-muted-light` (`#526071`); en fondos oscuros usar `text-muted-dark` (`#9aa3b0`).
-   - Evitar grises apagados de bajo contraste como `#4a5568` o `#656871` sobre fondos oscuros.
-2. **Indicadores de Foco**:
-   - Todo elemento que reciba foco mediante tabulación debe tener un anillo visible con un ratio ≥ **3:1** respecto al fondo circundante.
-   - En fondos claros se usa `--color-brand-blue-dark` (`#1a6fa0`, ratio 5.1:1). En fondos oscuros se usa `--color-brand-blue` (`#44b4ff`, ratio 7.4:1).
-3. **Movimiento Reducido**:
-   - Cada componente animado con Framer Motion debe consultar `useReducedMotion()`. Si es verdadero, se omiten desplazamientos verticales (`y: 0`) o se simplifican a cambios sutiles de opacidad.
+El menú y la FAQ usan botones nativos, estado anunciado y foco visible. La navegación preserva los fragmentos y permite saltar directamente al contenido. El barranquero abre un diálogo contextual con devolución de foco al cerrar con Escape o su botón. Los estilos y Motion consultan movimiento reducido. Se comprueban los layouts con teclado, zoom, ventanas bajas y pantallas de 320 a 1920 px.
 
----
+## Assets públicos
 
-## 4. Recomendaciones para el Futuro Rediseño Visual
+Los logos AWS y SBG viven en `public/assets/branding/aws/` y `public/assets/branding/sbg/`. Los iconos pixelados están bajo `icons/pixel/`; las marcas sociales bajo `icons/social/`. El barranquero está en `illustrations/` y las fotos de integrantes en `photos/team/`.
 
-Para evitar que la interfaz se sienta genérica o como una plantilla generada por IA sin dirección:
-- Sustituir los fondos planos con sutiles texturas o gradientes direccionales inspirados en la infraestructura en la nube.
-- Enfatizar las historias y proyectos reales construidos por los estudiantes.
-- Diseñar pensando en mobile-first: simplificar los grids densos en pantallas pequeñas.
-- Evitar el exceso de bordes con opacidad `border-white/10` que crean un patrón visual repetitivo.
+Los derivados versionados del chip táctil, del sello hexagonal y de Open Graph se guardan junto a las marcas SBG. Si un derivado cambia, se publica bajo otro nombre para conservar la compatibilidad con la caché declarada en `amplify.yml`.

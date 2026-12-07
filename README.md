@@ -14,7 +14,7 @@ Landing oficial del **AWS Student Builder Group** de la **Universidad Tecnológi
 ## Desarrollo local
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -41,46 +41,27 @@ npm run preview
 
 ## Estructura del proyecto
 
-```
+```text
 src/
-├── components/
-│   ├── ui/               # Componentes reutilizables del sistema de diseño
-│   │   ├── SectionTag.tsx
-│   │   └── CtaButton.tsx
-│   ├── Navbar.tsx        # Navegación sticky con menú mobile
-│   ├── Hero.tsx          # Sección principal y ficha comunitaria UTP
-│   ├── About.tsx         # Sobre el grupo y sello institucional
-│   ├── WhatWeDo.tsx      # Dinámica de actividades (Fundamentos · Práctica · Comunidad)
-│   ├── LearningPath.tsx  # Primeros pasos (guía para nuevos integrantes)
-│   ├── Community.tsx     # Encuentros en Meetup, WhatsApp y canales oficiales
-│   ├── Team.tsx          # Integrantes del equipo coordinador
-│   ├── FAQ.tsx           # Acordeón de preguntas frecuentes
-│   ├── FinalCTA.tsx      # Llamado a la acción final
-│   ├── Footer.tsx        # Pie de página con enlaces y atribución
-│   └── AnimatedSection.tsx # Wrapper de animaciones con Framer Motion
-├── data/
-│   └── content.ts        # Contenido centralizado (textos, FAQs, equipo, links)
-├── lib/
-│   └── motion.ts         # Tokens y variantes de animación
-├── App.tsx               # Componente raíz
-├── main.tsx              # Entry point
-└── index.css             # Sistema de diseño (Tailwind CSS v4 + tokens)
-
+├── App.tsx               # Orden de secciones y navegación por fragmentos
+├── components/           # Secciones, navegación, FAQ y barranquero
+│   └── ui/               # CTA, etiquetas, iconos y composiciones geométricas
+├── data/content.ts       # Enlaces, actividades, equipo y preguntas
+├── index.css             # Tailwind CSS, tokens y estilos responsivos
+└── lib/motion.ts         # Parámetros de movimiento
 public/
-├── robots.txt            # Directivas para motores de búsqueda
+├── robots.txt
 └── assets/
-    ├── branding/         # Logos de AWS, SBG y UTP
-    ├── icons/            # Iconos temáticos y vectoriales
-    │   ├── social/       # Logos de plataformas sociales
-    │   ├── bolt-icons/
-    │   ├── key-icons/
-    │   ├── ladder-icons/
-    │   ├── speaker-icons/
-    │   ├── team-icons/
-    │   └── trophy-icons/
-    └── photos/
-        └── team/         # Fotografías de los integrantes del equipo
+    ├── branding/aws/     # Variantes originales de AWS
+    ├── branding/sbg/     # Chip, escudo y derivados web
+    ├── fonts/            # TTF originales sujetos a autorización web
+    ├── icons/pixel/      # Kit original de iconos SBG
+    ├── icons/social/     # PNG de las plataformas
+    ├── illustrations/    # Barranquero
+    └── photos/team/      # Retratos del equipo
 ```
+
+`npm run build` genera la aplicación estática en `dist/` y excluye los TTF cuya distribución web no esté aprobada. `npm run preview` sirve ese artefacto para revisar el resultado antes de publicar.
 
 ## Documentación del proyecto
 

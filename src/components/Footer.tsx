@@ -1,136 +1,51 @@
-import { Mail, ArrowUpRight } from 'lucide-react'
-import { SOCIAL_LINKS } from '../data/content'
+import { Mail } from 'lucide-react'
+import { AWS_RESOURCES, CHANNELS, NAV_ITEMS, SOCIAL_LINKS } from '../data/content'
+import BarranqueroEasterEgg from './BarranqueroEasterEgg'
+import { SocialIcon } from './ui/SocialIcon'
 
-const CURRENT_YEAR = new Date().getFullYear()
-
-interface SocialItem {
-  label: string
-  href: string
-  ariaLabel: string
-}
-
-const SOCIAL_ITEMS: SocialItem[] = [
-  { label: 'Meetup', href: SOCIAL_LINKS.meetup, ariaLabel: 'Ver eventos en Meetup' },
-  { label: 'Instagram', href: SOCIAL_LINKS.instagram, ariaLabel: 'Instagram de AWS SBG UTP' },
-  { label: 'WhatsApp', href: SOCIAL_LINKS.whatsapp, ariaLabel: 'Unirse al WhatsApp de la comunidad' },
-  { label: 'GitHub', href: SOCIAL_LINKS.github, ariaLabel: 'GitHub de AWS SBG UTP' },
-  { label: 'YouTube', href: SOCIAL_LINKS.youtube, ariaLabel: 'YouTube de AWS SBG UTP' },
-  { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin, ariaLabel: 'LinkedIn de AWS SBG UTP' },
-]
-
-const FOOTER_LINKS = [
-  { label: 'Sobre el grupo', href: '#sobre-el-grupo' },
-  { label: 'Qué hacemos', href: '#que-hacemos' },
-  { label: 'Cómo unirte', href: '#como-unirte' },
-  { label: 'Canales', href: '#canales' },
-  { label: 'Equipo', href: '#equipo' },
-  { label: 'Preguntas frecuentes', href: '#faq' },
-]
+const currentYear = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer
-      className="bg-navy border-t border-white/10"
-      role="contentinfo"
-      aria-label="Pie de página"
-    >
-      <div className="container-base py-12">
-        <div className="grid md:grid-cols-[1.5fr_1fr_1fr] gap-10 pb-10 border-b border-white/8">
-
-          {/* Brand column — SBG as primary */}
-          <div>
-            <div className="mb-5">
-              <img
-                src="/assets/branding/sbg/sbg-logo-with-background.png"
-                alt="AWS Student Builder Group"
-                className="h-10 w-10"
-                width="40"
-                height="40"
-                decoding="async"
-              />
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-identity">
+            <div className="footer-brand">
+              <img src="/assets/branding/sbg/sbg-chip-purple.svg" width="40" height="40" alt="" loading="lazy" />
+              <strong>AWS Student Builder Group UTP</strong>
             </div>
-            <p className="text-muted-dark text-sm leading-relaxed max-w-xs mb-1">
-              Comunidad de estudiantes de la Universidad Tecnológica de Pereira para aprender y
-              practicar computación en la nube con Amazon Web Services.
-            </p>
-
-            {/* Email */}
-            <a
-              href={`mailto:${SOCIAL_LINKS.email}`}
-              className="inline-flex items-center gap-2 mt-4 text-muted-dark hover:text-brand-blue focus-visible:text-brand-blue text-sm transition-colors"
-              aria-label={`Enviar correo a ${SOCIAL_LINKS.email}`}
-            >
-              <Mail size={14} aria-hidden="true" />
-              {SOCIAL_LINKS.email}
-            </a>
-
-            {/* AWS logo — secondary branding context */}
-            <div className="mt-6">
-              <img
-                src="/assets/branding/aws/aws-logo-white.svg"
-                alt="Amazon Web Services"
-                className="h-4 w-auto opacity-30"
-                width="27"
-                height="16"
-                decoding="async"
-              />
-            </div>
+            <p>De estudiantes para estudiantes.</p>
+            <p>Universidad Tecnológica de Pereira</p>
+            <div className="footer-location"><span>Pereira, Colombia</span><BarranqueroEasterEgg /></div>
           </div>
-
-          {/* Navigation links */}
-          <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              Navegación
-            </h3>
-            <nav aria-label="Links del footer">
-              <ul className="space-y-2.5" role="list">
-                {FOOTER_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="text-muted-dark hover:text-brand-blue focus-visible:text-brand-blue text-sm transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-
-          {/* Social links */}
-          <div>
-            <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              Canales oficiales
-            </h3>
-            <ul className="space-y-2.5" role="list">
-              {SOCIAL_ITEMS.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-muted-dark hover:text-brand-blue focus-visible:text-brand-blue text-sm transition-colors"
-                    aria-label={item.ariaLabel}
-                  >
-                    {item.label}
-                    <ArrowUpRight size={11} aria-hidden="true" className="opacity-50" />
-                  </a>
-                </li>
+          <nav aria-label="Explora">
+            <h2>Explora</h2>
+            <ul role="list">
+              {NAV_ITEMS.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
+            </ul>
+          </nav>
+          <nav aria-label="Recursos AWS">
+            <h2>Recursos AWS</h2>
+            <ul role="list">
+              {Object.values(AWS_RESOURCES).map(({ href, label }) => (
+                <li key={href}><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
-
-        {/* Bottom bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-dark">
-          <p>
-            © {CURRENT_YEAR} AWS Student Builder Group at UTP. Comunidad universitaria independiente
-            respaldada por el programa AWS Student Builder Groups.
-          </p>
-          <p>
-            Pereira, Colombia
-          </p>
+        <div className="footer-socials">
+          <ul aria-label="Redes y contacto" role="list">
+            {CHANNELS.map(({ id, label }) => (
+              <li key={id}><a href={SOCIAL_LINKS[id]} aria-label={label} target="_blank" rel="noopener noreferrer"><SocialIcon channel={id} /></a></li>
+            ))}
+            <li><a href={`mailto:${SOCIAL_LINKS.email}`} aria-label="Correo electrónico"><Mail size={22} aria-hidden="true" /></a></li>
+          </ul>
+          <img src="/assets/branding/aws/aws-logo-white.svg" width="52" height="31" alt="Amazon Web Services" loading="lazy" />
+        </div>
+        <div className="footer-bottom">
+          <p>© {currentYear} AWS Student Builder Group UTP.</p>
+          <p>Comunidad estudiantil independiente respaldada por el programa AWS Student Builder Groups.</p>
         </div>
       </div>
     </footer>
