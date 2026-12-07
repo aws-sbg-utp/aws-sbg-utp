@@ -13,7 +13,6 @@ export default function FAQ() {
         <header className="faq-heading">
           <SectionTag>06 / FAQ</SectionTag>
           <h2 id="faq-heading" tabIndex={-1}>Preguntas frecuentes.</h2>
-          <div className="faq-motif" aria-hidden="true"><span /><span /><span /></div>
         </header>
         <div className="faq-list">
           {FAQ_ITEMS.map(({ id, question, answer, link }) => {

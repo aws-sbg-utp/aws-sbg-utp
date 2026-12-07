@@ -16,7 +16,7 @@ export default function Community() {
           {CHANNELS.map((channel) => (
             <li key={channel.id}>
               <a className="channel" href={SOCIAL_LINKS[channel.id]} target="_blank" rel="noopener noreferrer">
-                <SocialIcon channel={channel.id} />
+                <span className="channel-mark"><SocialIcon channel={channel.id} /></span>
                 <div>
                   <h3>{channel.label}</h3>
                   <p>{channel.description}</p>

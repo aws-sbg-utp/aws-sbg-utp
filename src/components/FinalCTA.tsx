@@ -7,7 +7,7 @@ import { SectionTag } from './ui/SectionTag'
 
 export default function FinalCTA() {
   return (
-    <AnimatedSection id="unete" className="section section--purple">
+    <AnimatedSection id="unete" className="section section--purple closing-section">
       <div className="container editorial-grid closing-layout">
         <div className="closing-copy">
           <SectionTag>AWS SBG UTP</SectionTag>

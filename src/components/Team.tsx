@@ -17,13 +17,15 @@ export default function Team() {
               <div className="team-photo">
                 <img src={member.photoSrc} alt={member.photoAlt} width="400" height="500" loading="lazy" decoding="async" data-member={member.id} />
               </div>
-              <p className="team-role">{member.role}</p>
               <h3>{member.name}</h3>
-              {member.links?.filter((link) => link.url.trim()).map((link) => (
-                <a key={link.url} className="member-link" href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} de ${member.name}`}>
-                  {link.label}<ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              ))}
+              <div>
+                <p className="team-role">{member.role}</p>
+                {member.links?.filter((link) => link.url.trim()).map((link) => (
+                  <a key={link.url} className="member-link" href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} de ${member.name}`}>
+                    {link.label}<ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </li>
           ))}
         </ul>

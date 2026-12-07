@@ -1,35 +1,40 @@
-import { PixelIcon } from './PixelIcon'
-
 type GridVariant = 'hero' | 'about' | 'closing'
 
 export function GeometricGrid({ variant }: { variant: GridVariant }) {
-  const about = variant === 'about'
-  const hero = variant === 'hero'
+  if (variant === 'about') {
+    return (
+      <div className="brand-plate">
+        <picture>
+          <source srcSet="/assets/branding/sbg/sbg-hexagonal-logo-utp-768-v1.webp" type="image/webp" />
+          <img src="/assets/branding/sbg/sbg-hexagonal-logo-utp.png" alt="Escudo hexagonal del AWS SBG UTP" width="1254" height="1254" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    )
+  }
+
+  if (variant === 'closing') {
+    return (
+      <div className="brand-grid brand-grid--closing" aria-hidden="true">
+        <span className="closing-grid-field" />
+        <span className="closing-grid-circle" />
+        <span className="closing-grid-team">
+          <img src="/assets/icons/pixel/team/team-purple.svg" alt="" width="6880" height="3870" loading="lazy" decoding="async" />
+        </span>
+        <span className="closing-grid-base" />
+        <span className="closing-grid-end" />
+      </div>
+    )
+  }
 
   return (
-    <div className={`brand-grid brand-grid--${variant}`} aria-hidden={about ? undefined : true}>
-      <span className="grid-orbit" aria-hidden="true" />
-      <span className="grid-chip">
-        {about ? (
-          <picture>
-            <source srcSet="/assets/branding/sbg/sbg-hexagonal-logo-utp-768-v1.webp" type="image/webp" />
-            <img src="/assets/branding/sbg/sbg-hexagonal-logo-utp.png" alt="Escudo hexagonal del AWS SBG UTP" width="1254" height="1254" loading="lazy" decoding="async" />
-          </picture>
-        ) : (
-          <img src={`/assets/branding/sbg/sbg-chip-${hero ? 'grey-850' : 'purple'}.svg`} alt="" width="300" height="300" loading={hero ? undefined : 'lazy'} />
-        )}
+    <div className="brand-grid brand-grid--hero" aria-hidden="true">
+      <span className="hero-grid-field" />
+      <span className="hero-grid-chip">
+        <img src="/assets/branding/sbg/sbg-chip-grey-850.svg" alt="" width="3000" height="3000" />
       </span>
-      <span className="grid-quarter" aria-hidden="true" />
-      <span className="grid-square" aria-hidden="true" />
-      <span className="grid-lines" aria-hidden="true" />
-      <span className="grid-mark" aria-hidden="true">
-        {hero && <PixelIcon name="double-bracket-smile" color="purple" />}
-      </span>
-      {hero && (
-        <span className="grid-aws">
-          <img src="/assets/branding/aws/aws-logo-white.svg" width="72" height="43" alt="" />
-        </span>
-      )}
+      <span className="hero-grid-notch" />
+      <span className="hero-grid-base" />
+      <span className="hero-grid-quarter" />
     </div>
   )
 }

@@ -17,10 +17,8 @@ export default function WhatWeDo() {
             <li key={activity.icon} className="activity-module" data-accent={activity.color}>
               <span className="module-index" aria-hidden="true">0{index + 1}</span>
               <PixelIcon name={activity.icon} color={activity.color} size={76} />
-              <div>
-                <h3>{activity.title}</h3>
-                <p>{activity.description}</p>
-              </div>
+              <h3>{activity.title}</h3>
+              <p>{activity.description}</p>
             </li>
           ))}
         </ol>

@@ -54,14 +54,14 @@ public/
 └── assets/
     ├── branding/aws/     # Variantes originales de AWS
     ├── branding/sbg/     # Chip, escudo y derivados web
-    ├── fonts/            # TTF originales sujetos a autorización web
+    ├── fonts/            # IBM Plex WOFF2 y licencias OFL
     ├── icons/pixel/      # Kit original de iconos SBG
     ├── icons/social/     # PNG de las plataformas
     ├── illustrations/    # Barranquero
     └── photos/team/      # Retratos del equipo
 ```
 
-`npm run build` genera la aplicación estática en `dist/` y excluye los TTF cuya distribución web no esté aprobada. `npm run preview` sirve ese artefacto para revisar el resultado antes de publicar.
+`npm run build` genera la aplicación estática en `dist/` y conserva en `assets/fonts/` únicamente los archivos autorizados por la lista explícita de Vite. `npm run preview` sirve ese artefacto para revisar el resultado antes de publicar.
 
 ## Documentación del proyecto
 

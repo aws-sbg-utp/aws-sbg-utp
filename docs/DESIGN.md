@@ -24,16 +24,21 @@ El foco sobre oscuro usa morado y sobre morado usa Grey 850. El morado sobre Gre
 
 ## Tipografía
 
-El sistema usa pilas locales del sistema para texto y titulares, y una pila monoespaciada para etiquetas, índices y cargos. Amazon Ember, Ember Display y Ember Mono están previstos para esos roles cuando exista autorización de distribución web. Los TTF originales permanecen en `public/assets/fonts/`; su presencia allí no acredita licencia. El build excluye las fuentes de `dist/assets/fonts/` salvo las que se aprueben de forma expresa en `vite.config.ts`. Las fuentes externas de Google ya no se solicitan.
+IBM Plex Sans usa los pesos 400 para cuerpo, 500 para navegación, 600 para subtítulos, botones, nombres y preguntas del FAQ, y 700 para H1 y H2 de sección. IBM Plex Mono usa 400 para numeraciones y metadatos, y 500 para etiquetas, cargos y encabezados del pie. El popover mantiene la misma jerarquía de familias.
 
-La escala fluida usa 36–72 px para el H1, 30–48 px para los H2, 20–26 px para los H3 y 16–20 px para el cuerpo según el rol. Las etiquetas usan 13 px y se conservan literales, incluidos los índices del brief.
+Los WOFF2 provienen de [IBM Plex Sans Variable 3.1, paquete 1.0.0](https://github.com/IBM/plex/tree/2e90fe366fdc27c12682db13e5aa20ded3d90908/packages/plex-sans-variable) y de [IBM Plex Mono 2.5.0](https://github.com/IBM/plex/releases/tag/%40ibm%2Fplex-mono%402.5.0). Son subconjuntos Latin1 distribuidos por IBM. Se conservan sus binarios y avisos de licencia íntegros, bajo SIL OFL 1.1, en `public/assets/fonts/ibm-plex-sans/` y `public/assets/fonts/ibm-plex-mono/`. Los nombres incluyen la versión de distribución para la caché immutable.
+
+Los `@font-face` son locales, declaran `font-display: swap` y mantienen pilas de reserva del sistema. El HTML precarga el WOFF2 variable de Sans. El build filtra `dist/assets/fonts/` mediante una lista explícita de los tres binarios aprobados y sus dos licencias. Los originales propietarios retirados permanecen en un respaldo privado fuera del repositorio.
+
+La escala fluida usa 38–72 px para el H1, 32–52 px para los H2 y 22–28 px para los títulos de módulo. El cuerpo general usa 17–19 px y el destacado, 18–22 px. Las etiquetas usan 13–14 px y conservan los índices del brief.
 
 ## Layout y componentes
 
 - Contenedor de hasta 1320 px, rejilla de 4, 8 y 12 columnas a base, 768 px y 1024 px. Navbar fija de 64 px o 76 px.
 - Hero y cierre distribuyen contenido y gráfica en 7/5 columnas. Nosotros invierte la composición a 5/7 y FAQ utiliza 4/8. El contenido precede a la gráfica en pantallas pequeñas.
 - `CtaButton` ofrece las variantes primaria, secundaria, oscura y enlace de texto. Recibe el icono funcional como elemento JSX. `SectionTag` mantiene la convención monoespaciada.
-- `GeometricGrid` usa CSS para las celdas y los originales del kit para las marcas. `PixelIcon` conserva proporciones SVG y `SocialIcon` utiliza los PNG blancos en su tamaño nativo.
+- `GeometricGrid` distingue tres composiciones. Hero usa una retícula parcial de módulos cuadrados en un plano de 6 × 5, reducido a 6 × 4 en móvil, con el chip en una pieza de 3 × 3. Nosotros presenta el escudo en un marco sin líneas internas. El cierre usa 6 × 3 con el icono de Equipo en un campo oscuro. Las superficies opacas cubren la retícula bajo cada símbolo.
+- `PixelIcon` conserva las proporciones SVG y `SocialIcon` utiliza los PNG blancos a 24 px. En Canales, la caja que enmarca el icono refuerza su presencia. Cómo unirte utiliza tres filas con divisiones horizontales, y Equipo limita el ancho del conjunto de retratos a 67 rem.
 - Las superficies de módulo comparten líneas de 1 px. El radio de los botones es de 8 px. El equipo usa fotografías originales sin superponer elementos sobre el rostro.
 
 ## Accesibilidad y movimiento

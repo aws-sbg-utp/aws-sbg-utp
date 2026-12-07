@@ -33,4 +33,5 @@ Este documento rige el rediseño editorial y visual de la landing page de la com
   - Ratio de contraste mínimo de 4.5:1 para texto normal y 3:1 para textos grandes y bordes activos.
   - Indicadores de foco visibles en todos los elementos interactivos (`:focus-visible`).
   - Respeto riguroso de `prefers-reduced-motion` mediante `useReducedMotion()`.
+- **Tipografía**: Usa IBM Plex Sans Variable (fuente 3.1, paquete 1.0.0, pesos 400 a 700) e IBM Plex Mono (2.5.0, pesos 400 y 500) desde los WOFF2 Latin1 locales de IBM, bajo SIL OFL 1.1. Mantén los pesos en `src/index.css`, las licencias íntegras en `public/assets/fonts/` y la lista explícita de publicación en `vite.config.ts`.
 - **Superficies de marca**: Usa Grey 850 y negro en la secuencia de la landing. Reserva la superficie morada integral para Cómo unirte y el CTA final. Consulta `docs/DESIGN.md` para tokens, tipografía y recursos originales.

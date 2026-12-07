@@ -18,6 +18,7 @@ export default function Footer() {
             <p>De estudiantes para estudiantes.</p>
             <p>Universidad Tecnológica de Pereira</p>
             <div className="footer-location"><span>Pereira, Colombia</span><BarranqueroEasterEgg /></div>
+            <img className="footer-aws" src="/assets/branding/aws/aws-logo-white.svg" width="46" height="28" alt="Amazon Web Services" loading="lazy" />
           </div>
           <nav aria-label="Explora">
             <h2>Explora</h2>
@@ -41,7 +42,6 @@ export default function Footer() {
             ))}
             <li><a href={`mailto:${SOCIAL_LINKS.email}`} aria-label="Correo electrónico"><Mail size={22} aria-hidden="true" /></a></li>
           </ul>
-          <img src="/assets/branding/aws/aws-logo-white.svg" width="52" height="31" alt="Amazon Web Services" loading="lazy" />
         </div>
         <div className="footer-bottom">
           <p>© {currentYear} AWS Student Builder Group UTP.</p>

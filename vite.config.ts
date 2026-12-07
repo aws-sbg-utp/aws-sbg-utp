@@ -4,8 +4,14 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-// Fonts in public/ are source assets. Add a relative path only after verifying its web distribution permission.
-const approvedFonts = new Set<string>()
+// Allow only verified web fonts and their original license notices.
+const approvedFontAssets = new Set([
+  'fonts/ibm-plex-sans/ibm-plex-sans-variable-latin1-r1-0-0.woff2',
+  'fonts/ibm-plex-sans/OFL.txt',
+  'fonts/ibm-plex-mono/ibm-plex-mono-regular-latin1-r2-5-0.woff2',
+  'fonts/ibm-plex-mono/ibm-plex-mono-medium-latin1-r2-5-0.woff2',
+  'fonts/ibm-plex-mono/OFL.txt',
+])
 
 function filterPublishedAssets(): Plugin {
   return {
@@ -20,7 +26,7 @@ function filterPublishedAssets(): Plugin {
         if (entry.isDirectory()) continue
         const path = join(entry.parentPath, entry.name)
         const relative = path.slice(assets.length + 1).replaceAll('\\', '/')
-        if (entry.name === '.DS_Store' || (relative.startsWith('fonts/') && !approvedFonts.has(relative))) {
+        if (entry.name === '.DS_Store' || (relative.startsWith('fonts/') && !approvedFontAssets.has(relative))) {
           await unlink(path)
         }
       }
