@@ -141,7 +141,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'juan-jose-jaramillo',
     name: 'Juan Jose Jaramillo',
     role: 'Leader',
-    photoSrc: '/assets/photos/team/juanjose.webp',
+    photoSrc: '/assets/photos/team/juanjose-v2.webp',
     photoAlt: 'Fotografía de Juan Jose Jaramillo',
   },
   {
