@@ -25,6 +25,10 @@ frontend:
           value: 'strict-origin-when-cross-origin'
         - key: 'Permissions-Policy'
           value: 'camera=(), microphone=(), geolocation=()'
+        - key: 'Content-Security-Policy'
+          value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        - key: 'Strict-Transport-Security'
+          value: 'max-age=31536000'
     - pattern: '/assets/**/*.js'
       headers:
         - key: 'Cache-Control'
