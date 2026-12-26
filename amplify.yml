@@ -33,6 +33,22 @@ frontend:
       headers:
         - key: 'Cache-Control'
           value: 'public, max-age=31536000, immutable'
+    - pattern: '/assets/fonts/**/*'
+      headers:
+        - key: 'Cache-Control'
+          value: 'public, max-age=3600, must-revalidate'
+    - pattern: '/assets/branding/**/*'
+      headers:
+        - key: 'Cache-Control'
+          value: 'public, max-age=3600, must-revalidate'
+    - pattern: '/assets/icons/**/*'
+      headers:
+        - key: 'Cache-Control'
+          value: 'public, max-age=3600, must-revalidate'
+    - pattern: '/assets/illustrations/**/*'
+      headers:
+        - key: 'Cache-Control'
+          value: 'public, max-age=3600, must-revalidate'
     - pattern: '/assets/photos/**/*'
       headers:
         - key: 'Cache-Control'

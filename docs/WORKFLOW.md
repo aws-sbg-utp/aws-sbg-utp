@@ -28,7 +28,7 @@ El buildspec versionado usa `npm ci`, `npm run build` y `dist/`. El frontend est
 
 1. Repositorio y rama conectada, versión exacta de Node, imagen de build, directorio de aplicación y cualquier sustitución del buildspec.
 2. Comandos, salida, estado del dominio y reglas de rutas o redirección administradas en la consola.
-3. Cabeceras declaradas y efectivas. El buildspec incluye `nosniff`, `DENY`, Referrer-Policy y Permissions-Policy, además de caché immutable para assets. Evalúa cualquier CSP por separado con pruebas de carga.
+3. Cabeceras declaradas y efectivas. El buildspec incluye `nosniff`, `DENY`, Referrer-Policy y Permissions-Policy, además de caché inmutable para JS y CSS con hash, caché de una hora para fuentes y recursos gráficos y revalidación para fotografías. Evalúa cualquier CSP por separado con pruebas de carga.
 4. Correspondencia del artefacto publicado con la versión aprobada. Revisa HTML, fuentes IBM locales, imagen social, URLs y cabeceras desde el dominio oficial.
 
 El build local y la configuración versionada permiten preparar la revisión. La consola y una prueba HTTP del despliegue autorizado confirman el comportamiento efectivo.
