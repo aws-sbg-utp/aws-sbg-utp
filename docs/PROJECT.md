@@ -45,6 +45,6 @@ Los canales propios del grupo son los siguientes. El sitio también enlaza a rec
 - **Canales y eventos.** Edita `SOCIAL_LINKS` para actualizar los destinos reutilizados en navegación, hero, pasos de incorporación, canales, cierre y pie. Los eventos se consultan en Meetup. Verifica los enlaces sin enviar mensajes ni formularios.
 - **FAQ.** Edita `FAQ_ITEMS`, conserva sus IDs únicos y prueba el acordeón y cualquier enlace adicional por teclado.
 - **Textos de sección.** Consulta el componente correspondiente en `src/components/` para títulos y copy de presentación. Conserva el nombre oficial, los fragmentos de navegación y el aviso de comunidad estudiantil independiente.
-- **Recursos gráficos.** Conserva los originales y sigue la [guía de diseño y assets](DESIGN.md). Verifica referencias directas, de datos, generadas por componentes y de metadatos.
+- **Recursos gráficos.** Conserva los originales y sigue la [guía de diseño y assets](DESIGN.md). Los originales y variantes no publicadas viven en `design-kit/assets/`. Verifica referencias directas, de datos, generadas por componentes y de metadatos.
 
 Valida el cambio con el [flujo del proyecto](WORKFLOW.md) antes de solicitar su integración.

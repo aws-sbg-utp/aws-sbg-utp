@@ -139,10 +139,10 @@ export interface TeamMember {
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'juan-jose-jaramillo',
-    name: 'Juan Jose Jaramillo',
+    name: 'Juan José Jaramillo',
     role: 'Leader',
-    photoSrc: '/assets/photos/team/juanjose-v2.webp',
-    photoAlt: 'Fotografía de Juan Jose Jaramillo',
+    photoSrc: '/assets/photos/team/juanjose-v3.webp',
+    photoAlt: 'Fotografía de Juan José Jaramillo',
   },
   {
     id: 'isabella-fernandez',
@@ -167,10 +167,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'andres-felipe-soto',
-    name: 'Andres Felipe Soto',
+    name: 'Andrés Felipe Soto',
     role: 'General Coordinator',
     photoSrc: '/assets/photos/team/felipe.webp',
-    photoAlt: 'Fotografía de Andres Felipe Soto',
+    photoAlt: 'Fotografía de Andrés Felipe Soto',
   },
   {
     id: 'manuela-ruiz',

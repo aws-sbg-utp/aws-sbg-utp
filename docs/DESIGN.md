@@ -26,7 +26,7 @@ El foco sobre oscuro usa morado y sobre morado usa Grey 850. El morado sobre Gre
 
 IBM Plex Sans usa los pesos 400 para cuerpo, 500 para navegación, 600 para subtítulos, botones, nombres y preguntas del FAQ, y 700 para H1 y H2 de sección. IBM Plex Mono usa 400 para numeraciones y metadatos, y 500 para etiquetas, cargos y encabezados del pie. El popover mantiene la misma jerarquía de familias.
 
-Los WOFF2 provienen de [IBM Plex Sans Variable 3.1, paquete 1.0.0](https://github.com/IBM/plex/tree/2e90fe366fdc27c12682db13e5aa20ded3d90908/packages/plex-sans-variable) y de [IBM Plex Mono 2.5.0](https://github.com/IBM/plex/releases/tag/%40ibm%2Fplex-mono%402.5.0). Son subconjuntos Latin1 distribuidos por IBM. Se conservan sus binarios y avisos de licencia íntegros, bajo SIL OFL 1.1, en `public/assets/fonts/ibm-plex-sans/` y `public/assets/fonts/ibm-plex-mono/`. Los nombres incluyen la versión de distribución para la caché immutable.
+Los WOFF2 provienen de [IBM Plex Sans Variable 3.1, paquete 1.0.0](https://github.com/IBM/plex/tree/2e90fe366fdc27c12682db13e5aa20ded3d90908/packages/plex-sans-variable) y de [IBM Plex Mono 2.5.0](https://github.com/IBM/plex/releases/tag/%40ibm%2Fplex-mono%402.5.0). Son subconjuntos Latin1 distribuidos por IBM. Se conservan sus binarios y avisos de licencia íntegros, bajo SIL OFL 1.1, en `public/assets/fonts/ibm-plex-sans/` y `public/assets/fonts/ibm-plex-mono/`. Los nombres incluyen la versión de distribución para distinguir cada binario en la caché.
 
 Los `@font-face` son locales, declaran `font-display: swap` y mantienen pilas de reserva del sistema. El HTML precarga el WOFF2 variable de Sans. El build filtra `dist/assets/fonts/` mediante una lista explícita de los tres binarios aprobados y sus dos licencias. Los originales propietarios retirados permanecen en un respaldo privado fuera del repositorio.
 
@@ -47,10 +47,10 @@ El menú y la FAQ usan botones nativos, estado anunciado y foco visible. La nave
 
 ## Assets públicos
 
-Los logos AWS y SBG viven en `public/assets/branding/aws/` y `public/assets/branding/sbg/`. Los iconos pixelados están bajo `icons/pixel/`; las marcas sociales bajo `icons/social/`. El barranquero está en `illustrations/` y las fotos de integrantes en `photos/team/`.
+Los logos AWS y SBG viven en `public/assets/branding/aws/` y `public/assets/branding/sbg/`. Los iconos pixelados están bajo `icons/pixel/`; las marcas sociales bajo `icons/social/`. El barranquero está en `illustrations/` y las fotos de integrantes en `photos/team/`. Los originales y las variantes no publicadas del kit se conservan en `design-kit/assets/`, fuera de `public/`, para no incluirlos en el artefacto.
 
 Las variantes gráficas oficiales se conservan intencionalmente. La licencia MIT cubre el código propio. IBM Plex conserva sus avisos SIL OFL 1.1. Para logos AWS, identidad SBG, fotografías e ilustraciones, valida la procedencia y las condiciones específicas antes de redistribuir o modificar los recursos.
 
 Incorpora cada recurso en la categoría existente, usa nombres descriptivos, registra procedencia y licencia y verifica su referencia de aplicación o metadatos. Reserva dimensiones y comprueba el recurso en `dist/`. Un archivo en `public/` puede terminar en el artefacto aunque ningún navegador lo solicite.
 
-Los derivados versionados del chip táctil, del sello hexagonal y de Open Graph se guardan junto a las marcas SBG. Si un derivado cambia, se publica bajo otro nombre para conservar la compatibilidad con la caché declarada en `amplify.yml`.
+Los derivados versionados del chip táctil, del sello hexagonal y de Open Graph se guardan junto a las marcas SBG. Si un derivado cambia, se publica bajo otro nombre para evitar mezclas con versiones anteriores en la caché. `amplify.yml` aplica caché inmutable a JS y CSS con hash, caché de una hora a fuentes y recursos gráficos, y revalidación a fotografías.

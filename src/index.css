@@ -79,7 +79,7 @@ main { padding-top: var(--header-height); }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-:where(h2, main, #inicio)[tabindex="-1"]:focus { outline: none; }
+:where(main, #inicio)[tabindex="-1"]:focus { outline: none; }
 a, button { -webkit-tap-highlight-color: transparent; }
 
 .container { width: min(calc(100% - var(--gutter) * 2), 82.5rem); margin-inline: auto; }
