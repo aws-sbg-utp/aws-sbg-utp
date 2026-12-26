@@ -1,4 +1,4 @@
-import { useEffect, type MouseEvent } from 'react'
+import { useLayoutEffect, type MouseEvent } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -11,11 +11,14 @@ import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
 
 export default function App() {
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
-    })
-    return () => window.cancelAnimationFrame(frame)
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    const target = document.getElementById(id)
+    if (!target) return
+    target.scrollIntoView({ behavior: 'instant', block: 'start' })
+    const heading = document.getElementById(`${id}-heading`)
+    ;(heading ?? target).focus({ preventScroll: true })
   }, [])
 
   function focusAnchor(event: MouseEvent<HTMLDivElement>) {
