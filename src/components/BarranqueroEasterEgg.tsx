@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FocusEvent } from 'react'
 import { SectionTag } from './ui/SectionTag'
 
 export default function BarranqueroEasterEgg() {
@@ -11,6 +11,12 @@ export default function BarranqueroEasterEgg() {
   function closeAndRestoreFocus() {
     setOpen(false)
     triggerRef.current?.focus()
+  }
+
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    if (open && !(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) {
+      setOpen(false)
+    }
   }
 
   useEffect(() => {
@@ -32,7 +38,7 @@ export default function BarranqueroEasterEgg() {
   }, [open])
 
   return (
-    <div className="barranquero" ref={rootRef}>
+    <div className="barranquero" ref={rootRef} onBlur={handleBlur}>
       <button ref={triggerRef} className="bird-trigger" type="button" aria-label="Explorar el barranquero"
         aria-haspopup="dialog" aria-expanded={open} aria-controls="barranquero-panel" onClick={() => setOpen(!open)}>
         <img src="/assets/illustrations/barranquero.png" alt="" width="46" height="46" loading="lazy" />
