@@ -28,7 +28,7 @@ El servidor de desarrollo escucha por defecto en `http://localhost:5173/`.
 - `src/components/` contiene las secciones y sus interacciones. `ui/` reúne los componentes visuales compartidos.
 - `src/data/content.ts` contiene colecciones y enlaces. Los textos de presentación de cada sección también se editan en su componente.
 - `src/index.css` contiene los tokens y estilos de la V2, con IBM Plex Sans Variable y Mono locales.
-- `public/assets/` conserva imágenes, logos, iconos, fuentes y avisos. `index.html` contiene los metadatos públicos.
+- `public/assets/` conserva imágenes, logos, iconos, fuentes y avisos publicados. `design-kit/assets/` conserva los originales y variantes no publicadas. `index.html` contiene los metadatos públicos.
 
 Para actualizar contenido y canales, usa la [guía de mantenimiento](docs/PROJECT.md). Para tipografía, recursos y composición, consulta la [guía de diseño](docs/DESIGN.md).
 

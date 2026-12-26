@@ -41,7 +41,7 @@ export default function BarranqueroEasterEgg() {
     <div className="barranquero" ref={rootRef} onBlur={handleBlur}>
       <button ref={triggerRef} className="bird-trigger" type="button" aria-label="Explorar el barranquero"
         aria-haspopup="dialog" aria-expanded={open} aria-controls="barranquero-panel" onClick={() => setOpen(!open)}>
-        <img src="/assets/illustrations/barranquero.png" alt="" width="46" height="46" loading="lazy" />
+        <img src="/assets/illustrations/barranquero-160.webp" alt="" width="46" height="46" loading="lazy" />
       </button>
       <div className="bird-panel" ref={panelRef} id="barranquero-panel" role="dialog" aria-labelledby="barranquero-title" hidden={!open}>
         <SectionTag>MISIÓN SECUNDARIA COMPLETADA</SectionTag>

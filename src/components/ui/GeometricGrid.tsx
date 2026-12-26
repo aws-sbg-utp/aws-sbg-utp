@@ -5,8 +5,8 @@ export function GeometricGrid({ variant }: { variant: GridVariant }) {
     return (
       <div className="brand-plate">
         <picture>
-          <source srcSet="/assets/branding/sbg/sbg-hexagonal-logo-utp-768-v1.webp" type="image/webp" />
-          <img src="/assets/branding/sbg/sbg-hexagonal-logo-utp.png" alt="Escudo hexagonal del AWS SBG UTP" width="1254" height="1254" loading="lazy" decoding="async" />
+          <source srcSet="/assets/branding/sbg/sbg-hexagonal-logo-utp-768-v2.webp" type="image/webp" />
+          <img src="/assets/branding/sbg/sbg-hexagonal-logo-utp-768-v2.png" alt="Escudo hexagonal del AWS SBG UTP" width="768" height="768" loading="lazy" decoding="async" />
         </picture>
       </div>
     )

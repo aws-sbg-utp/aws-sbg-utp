@@ -47,7 +47,7 @@ El menú y la FAQ usan botones nativos, estado anunciado y foco visible. La nave
 
 ## Assets públicos
 
-Los logos AWS y SBG viven en `public/assets/branding/aws/` y `public/assets/branding/sbg/`. Los iconos pixelados están bajo `icons/pixel/`; las marcas sociales bajo `icons/social/`. El barranquero está en `illustrations/` y las fotos de integrantes en `photos/team/`.
+Los logos AWS y SBG viven en `public/assets/branding/aws/` y `public/assets/branding/sbg/`. Los iconos pixelados están bajo `icons/pixel/`; las marcas sociales bajo `icons/social/`. El barranquero está en `illustrations/` y las fotos de integrantes en `photos/team/`. Los originales y las variantes no publicadas del kit se conservan en `design-kit/assets/`, fuera de `public/`, para no incluirlos en el artefacto.
 
 Las variantes gráficas oficiales se conservan intencionalmente. La licencia MIT cubre el código propio. IBM Plex conserva sus avisos SIL OFL 1.1. Para logos AWS, identidad SBG, fotografías e ilustraciones, valida la procedencia y las condiciones específicas antes de redistribuir o modificar los recursos.
 
