@@ -15,7 +15,8 @@ export default function Team() {
           {TEAM_MEMBERS.map((member) => (
             <li key={member.id} className="team-profile">
               <div className="team-photo">
-                <img src={member.photoSrc} alt={member.photoAlt} width="400" height="500" loading="lazy" decoding="async" data-member={member.id} />
+                <img src={member.photoSrc} alt={member.photoAlt} width="400" height="500" loading="lazy" decoding="async" data-member={member.id}
+                  draggable={false} onDragStart={(event) => event.preventDefault()} onContextMenu={(event) => event.preventDefault()} />
               </div>
               <h3>{member.name}</h3>
               <div>

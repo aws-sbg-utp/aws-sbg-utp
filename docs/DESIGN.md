@@ -39,7 +39,7 @@ La escala fluida usa 38–72 px para el H1, 32–52 px para los H2 y 22–28 px 
 - `CtaButton` ofrece las variantes primaria, secundaria, oscura y enlace de texto. Recibe el icono funcional como elemento JSX. `SectionTag` mantiene la convención monoespaciada.
 - `GeometricGrid` distingue tres composiciones. Hero usa una retícula parcial de módulos cuadrados en un plano de 6 × 5, reducido a 6 × 4 en móvil, con el chip en una pieza de 3 × 3. Nosotros presenta el escudo en un marco sin líneas internas. El cierre usa 6 × 3 con el icono de Equipo en un campo oscuro. Las superficies opacas cubren la retícula bajo cada símbolo.
 - `PixelIcon` conserva las proporciones SVG y `SocialIcon` utiliza los PNG blancos a 24 px. En Canales, la caja que enmarca el icono refuerza su presencia. Cómo unirte utiliza tres filas con divisiones horizontales, y Equipo limita el ancho del conjunto de retratos a 67 rem.
-- Las superficies de módulo comparten líneas de 1 px. El radio de los botones es de 8 px. El equipo usa fotografías originales sin superponer elementos sobre el rostro.
+- Las superficies de módulo comparten líneas de 1 px. El radio de los botones es de 8 px. El equipo usa fotografías originales sin superponer elementos sobre el rostro. Las fotos del equipo desactivan el arrastre y el menú contextual para disuadir descargas casuales, sin impedir capturas ni acceso desde el navegador.
 
 ## Accesibilidad y movimiento
 
